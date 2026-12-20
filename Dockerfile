@@ -1,6 +1,6 @@
 
 # Stage 1: Build stage
-FROM python:3.12 AS StageOne
+FROM python:3.12 AS stageone
 
 WORKDIR /app
 
@@ -17,10 +17,10 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Copy installed dependencies
-COPY --from=StageOne /usr/local/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
+COPY --from=stageone /usr/local/lib/python3.12/site-packages/ /usr/local/lib/python3.12/site-packages/
 
 # Copy application code
-COPY --from=StageOne /app /app
+COPY --from=stageone /app /app
 
 EXPOSE 5000
 
